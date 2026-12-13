@@ -83,11 +83,12 @@ details[open] summary:after{content:"▴"}
 .burst{position:fixed;inset:0;z-index:79;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(212,169,74,.38),transparent 60%);animation:bst 1.3s ease-out forwards}
 @keyframes bst{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fly,.confetti,.burst{display:none}}
+.lang{position:absolute;top:12px;right:14px;font-size:12px;font-weight:700;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:999px;min-height:32px;display:inline-flex;align-items:center}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header>
+<header style="position:relative"><a class="lang" href="ja.html">🇯🇵 日本語</a>
   <div class="over">PARTNER BONUS GAME</div>
   <h1>내 링크로 가입하면<br>어떻게 될까요?</h1>
   <p>회사는 광고비 대신, <em>좋은 걸 알려준 나에게</em> 보답해요.<br>토스 친구 초대처럼요!</p>
