@@ -82,8 +82,8 @@ details[open] summary:after{content:"▴"}
 @keyframes conf{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r))}}
 .burst{position:fixed;inset:0;z-index:79;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(212,169,74,.38),transparent 60%);animation:bst 1.3s ease-out forwards}
 @keyframes bst{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fly,.confetti,.burst{display:none}}
 .lang{position:absolute;top:12px;right:14px;font-size:12px;font-weight:700;color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:6px 12px;border-radius:999px;min-height:32px;display:inline-flex;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fly,.confetti,.burst{display:none}}
 </style>
 </head>
 <body>
@@ -99,12 +99,18 @@ details[open] summary:after{content:"▴"}
     <rect x="120" y="22" width="22" height="22" rx="3" fill="#D4A94A"/><rect x="150" y="14" width="22" height="30" rx="3" fill="#1B3A5C"/>
     <path d="M60 44h210l14 14H46z" fill="#ffffff" stroke="#1B3A5C" stroke-width="3" stroke-linejoin="round"/>
     <path d="M30 58h280l-30 48H60z" fill="#1B3A5C"/>
-    <circle class="win" cx="110" cy="80" r="17" fill="#ffffff" stroke="#1B3A5C" stroke-width="3"/>
-    <circle class="win" cx="170" cy="80" r="17" fill="#ffffff" stroke="#1B3A5C" stroke-width="3"/>
-    <circle class="win" cx="230" cy="80" r="17" fill="#ffffff" stroke="#1B3A5C" stroke-width="3"/>
-    <text class="wf" x="110" y="88" text-anchor="middle" font-size="21"></text>
-    <text class="wf" x="170" y="88" text-anchor="middle" font-size="21"></text>
-    <text class="wf" x="230" y="88" text-anchor="middle" font-size="21"></text>
+    <circle class="win" cx="65" cy="80" r="15" fill="#ffffff" stroke="#1B3A5C" stroke-width="3"/>
+    <circle class="win" cx="107" cy="80" r="15" fill="#ffffff" stroke="#1B3A5C" stroke-width="3"/>
+    <circle class="win" cx="149" cy="80" r="15" fill="#ffffff" stroke="#1B3A5C" stroke-width="3"/>
+    <circle class="win" cx="191" cy="80" r="15" fill="#ffffff" stroke="#1B3A5C" stroke-width="3"/>
+    <circle class="win" cx="233" cy="80" r="15" fill="#ffffff" stroke="#1B3A5C" stroke-width="3"/>
+    <circle class="win" cx="275" cy="80" r="15" fill="#ffffff" stroke="#1B3A5C" stroke-width="3"/>
+    <text class="wf" x="65" y="86" text-anchor="middle" font-size="17"></text>
+    <text class="wf" x="107" y="86" text-anchor="middle" font-size="17"></text>
+    <text class="wf" x="149" y="86" text-anchor="middle" font-size="17"></text>
+    <text class="wf" x="191" y="86" text-anchor="middle" font-size="17"></text>
+    <text class="wf" x="233" y="86" text-anchor="middle" font-size="17"></text>
+    <text class="wf" x="275" y="86" text-anchor="middle" font-size="17"></text>
     <path d="M20 118q20-10 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" fill="none" stroke="#9cc0dc" stroke-width="3"/>
     <path d="M0 132q20-10 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" fill="none" stroke="#b9d3e7" stroke-width="3"/>
   </svg>
@@ -140,7 +146,7 @@ details[open] summary:after{content:"▴"}
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
-const D={"aria": "배에 태우기", "dabTxt": "첫 달 결제의 10% 보너스", "freeBig": "🎉 $100 면제!", "freeTxt": "월 구독 합계 $500 달성 · 이번 달 내 구독료 $100 면제", "mabBig": "📈 월간 보너스!", "mabTxt": "같은 달 3명 달성 · 1인당 보너스가 더해져요", "intro": {"no": "SCENE 1", "h": "먼저 <b>아빠</b>를 배에 태워 볼까요?", "p": "내 추천링크로 가족이 가입하면 무슨 일이 생기는지, 한 장면씩 보여드릴게요."}, "people": [{"face": "👨", "who": "아빠", "bub": "결혼 40주년, 크루즈 가자!", "plan": "p", "planName": "프리미엄", "dab": 50, "chat": "당신이랑 결혼 40주년, 크루즈로 축하하자 💐"}, {"face": "👩", "who": "엄마", "bub": "지중해 꼭 가보고 싶었어", "plan": "p", "planName": "프리미엄", "dab": 50, "chat": "평생 꿈이던 지중해, 우리 딸 덕분에 가네 💕"}, {"face": "👩‍🦱", "who": "여동생", "bub": "언니, 나도 같이 갈래!", "plan": "c", "planName": "클래식", "dab": 20, "chat": "언니 덕분에 나도 크루즈 간다! 🥂"}], "scenes": [{"no": "SCENE 1 · 완료", "h": "딩동♪ <b>+$50</b> 보너스!", "p": "내 링크로 가입하면 첫 달 결제의 10%가 보너스로 와요. (24시간 이내) 다음은 엄마를 태워 보세요!", "total": 50}, {"no": "SCENE 2 · 완료", "h": "🎉 부모님 두 분이면 <b>내 구독료 $100 면제</b>", "p": "소개한 분들의 월 구독 합계가 $500이 되면, 그달 내 청구서에서 $100이 빠져요. 마지막으로 여동생도 태워 볼까요?", "total": 100, "free": true}, {"no": "SCENE 3 · 완료", "h": "📈 3명부터 <b>월간 보너스</b>가 더해져요", "p": "같은 달에 3명이 되면 1인당 보너스가 추가돼요. (프리미엄 $50 · 클래식 $20) 이번 달 보너스 합계 $240!", "total": 240, "mab": true}]};
+const D={"aria": "배에 태우기", "dabTxt": "첫 달 결제의 10% 보너스", "freeBig": "🎉 $100 면제!", "freeTxt": "월 구독 합계 $500 달성 · 이번 달 내 구독료 $100 면제", "mabBig": "📈 월간 보너스!", "mabTxt": "같은 달 3명 달성 · 1인당 보너스가 더해져요", "intro": {"no": "SCENE 1", "h": "먼저 <b>부모님</b>을 배에 태워 볼까요?", "p": "내 추천링크로 가족이 가입하면 무슨 일이 생기는지, 한 장면씩 보여드릴게요."}, "people": [{"face": "👴", "bub": "칠순엔 가족여행 갈까?", "plan": "p", "planName": "프리미엄", "dab": 50, "chat": "이번 칠순엔 가족여행 어때? 다 같이 배 타자 🎂"}, {"face": "👵", "bub": "더 나이 들기 전에 떠나고 싶다", "plan": "p", "planName": "프리미엄", "dab": 50, "chat": "더 나이 들기 전에 지중해 꼭 가보고 싶었어 💕"}, {"face": "👩‍🦱", "bub": "언니, 나도 갈래!", "plan": "c", "planName": "클래식", "dab": 20, "chat": "언니, 나도 갈래! 🥂"}, {"face": "👰", "bub": "나 신혼여행 갈래!", "plan": "p", "planName": "프리미엄", "dab": 50, "chat": "나 신혼여행은 크루즈로 갈래! 💍"}, {"face": "🤰", "bub": "나 태교여행 갈래!", "plan": "c", "planName": "클래식", "dab": 20, "chat": "태교여행은 편하게 크루즈로 갈래 👶"}, {"face": "🎒", "bub": "나 어학연수 갈래!", "plan": "c", "planName": "클래식", "dab": 20, "chat": "배 타고 어학연수 갈래! 매일 영어 쓰게 🌍"}], "scenes": [{"no": "SCENE 1 · 완료", "h": "딩동♪ <b>+$50</b> 보너스!", "p": "내 링크로 가입하면 첫 달 결제의 10%가 보너스로 와요. (24시간 이내)", "total": 50}, {"no": "SCENE 2 · 완료", "h": "🎉 부모님 두 분이면 <b>내 구독료 $100 면제</b>", "p": "소개한 분들의 월 구독 합계가 $500이 되면, 그달 내 청구서에서 $100이 빠져요. 이번엔 동생 차례!", "total": 100, "free": true, "pop": {"fx": "boom", "big": "🎉 $100 면제!", "txt": "월 구독 합계 $500 달성 · 이번 달 내 구독료 $100 면제"}}, {"no": "SCENE 3 · 완료", "h": "📈 3명부터 <b>월간 보너스</b>가 더해져요", "p": "같은 달 3명이 되면 1인당 보너스가 추가돼요. (프리미엄 $50 · 클래식 $20) 이제 친구들도 \"나도 갈래!\"", "total": 240, "mab": true, "pop": {"fx": "fan", "big": "📈 월간 보너스!", "txt": "같은 달 3명 달성 · 1인당 보너스가 더해져요"}}, {"no": "SCENE 4 · 완료", "h": "💍 신혼여행 친구도 탑승 <b>+$50</b>", "p": "친구가 늘수록 일일 보너스와 월간 보너스가 함께 쌓여요.", "total": 340}, {"no": "SCENE 5 · 완료", "h": "🚀 5명 돌파! <b>월간 보너스 단가 UP</b>", "p": "5–9명 구간이 되면 1인당 프리미엄 $75 · 클래식 $30으로 올라가요. 마지막 한 명!", "total": 475, "pop": {"fx": "fan", "big": "🚀 단가 UP!", "txt": "5명 돌파 · 1인당 프리미엄 $75 · 클래식 $30"}}, {"no": "SCENE 6 · 완료", "h": "⛵ 만석! 이번 달 보너스 <b>$525</b>", "p": "가족과 친구 6명이 함께 떠나요. 숫자는 이해를 돕기 위한 예시이고, 결과는 사람마다 달라요.", "total": 525, "pop": {"fx": "boom", "big": "⛵ 만석!", "txt": "가족·친구 6명 탑승 · 이번 달 보너스 $525"}}]};
 const $=id=>document.getElementById(id);
 const sea=$('sea'),dock=$('dock'),wins=[...document.querySelectorAll('.win')],wf=[...document.querySelectorAll('.wf')];
 let step=0,ac=null,tt=null,total=0;
@@ -156,16 +162,15 @@ function scene(s){$('sNo').textContent=s.no;$('sH').innerHTML=s.h;$('sP').textCo
 function say(av,tx){$('sayAv').textContent=av;$('sayTx').textContent=tx;const s=$('say');s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}
 function inSea(x,y){const r=sea.getBoundingClientRect();return x>r.left&&x<r.right&&y>r.top&&y<r.bottom}
 function showNext(){dock.innerHTML='';if(step>=D.people.length){$('hint').style.display='none';dock.style.display='none';$('done').classList.add('on');return}
-const p=D.people[step];const b=document.createElement('button');b.type='button';b.className='pp';b.setAttribute('aria-label',p.who+' '+D.aria);
-const bub=document.createElement('span');bub.className='bub';bub.textContent=p.bub;const f=document.createElement('span');f.className='face';f.textContent=p.face;const tg=document.createElement('span');tg.className='tag'+(p.plan==='c'?' c':'');tg.textContent=p.who+' · '+p.planName;
+const p=D.people[step];const b=document.createElement('button');b.type='button';b.className='pp';b.setAttribute('aria-label',p.bub+' '+D.aria);
+const bub=document.createElement('span');bub.className='bub';bub.textContent=p.bub;const f=document.createElement('span');f.className='face';f.textContent=p.face;const tg=document.createElement('span');tg.className='tag'+(p.plan==='c'?' c':'');tg.textContent=p.planName+' +$'+p.dab;
 b.append(bub,f,tg);dock.appendChild(b);drag(b,p)}
 function board(el,p){const r=el.querySelector('.face').getBoundingClientRect();wins[step].setAttribute('fill','#D4A94A');wf[step].textContent=p.face;
 fly(r.left+r.width/2,r.top-10,'+$'+p.dab);ding();say(p.face,p.chat);const s=D.scenes[step];
 step++;count(s.total);scene(s);dock.innerHTML='';
-if(s.free){setTimeout(()=>{boom();horn();$('chipFree').classList.add('on');pop(D.freeBig,D.freeTxt,4200)},700)}
-else if(s.mab){setTimeout(()=>{fanfare();$('chipMab').classList.add('on');pop(D.mabBig,D.mabTxt,4200)},700)}
+if(s.pop){setTimeout(()=>{if(s.pop.fx==='boom'){boom();horn()}else if(s.pop.fx==='fan'){fanfare()}if(s.free)$('chipFree').classList.add('on');if(s.mab)$('chipMab').classList.add('on');pop(s.pop.big,s.pop.txt,4200)},700)}
 else{setTimeout(()=>pop('+$'+p.dab,D.dabTxt,3200),500)}
-setTimeout(showNext,s.free||s.mab?2600:1400)}
+setTimeout(showNext,s.pop?2600:1400)}
 function drag(el,p){let sx=0,sy=0,moved=false,on=false;
 el.addEventListener('pointerdown',e=>{on=true;moved=false;sx=e.clientX;sy=e.clientY;try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.remove('back');el.classList.add('drag')});
 el.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;el.style.transform='translate('+dx+'px,'+dy+'px)';sea.classList.toggle('hot',inSea(e.clientX,e.clientY))});
