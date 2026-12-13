@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B3A5C">
+<title>リンクで登録されると？ · Cruise Club</title>
+<meta name="claude:search" content="Japanese mini game page where you drag family members onto a cruise ship to see, step by step, how a partner referral bonus works. Three scenes: first-month 10 percent bonus, a $100 subscription waiver with fireworks, and a monthly bonus. Navy and gold mobile game.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1B3A5C;--navy2:#0f2640;--gold:#D4A94A;--ivory:#FAF7F2;--ink:#1f2a37;--muted:#5b6472;--line:#e8e1d4}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--ivory)}
+body{font-family:"Noto Sans JP",system-ui,sans-serif;color:var(--ink);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;min-height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow-x:clip}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px 48px}
+header{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:30px 22px 26px;border-radius:0 0 28px 28px;margin:0 -18px 18px;text-align:center}
+.over{font-size:12px;letter-spacing:.18em;color:var(--gold);font-weight:700}
+h1{font-size:24px;font-weight:900;line-height:1.35;margin:6px 0 8px}
+header p{font-size:14px;opacity:.88}
+header p em{font-style:normal;color:var(--gold);font-weight:700}
+.sea{position:relative;background:linear-gradient(180deg,#eaf3fa,#cfe2f0);border-radius:22px;padding:16px 10px 8px;transition:box-shadow .2s}
+.sea.hot{box-shadow:0 0 0 4px var(--gold) inset}
+.sea svg{display:block;width:100%;height:auto}
+.score{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 0}
+.score .lbl{font-size:13px;font-weight:700;color:var(--muted)}
+.score .val{font-size:34px;font-weight:900;color:var(--navy);line-height:1}
+.score .val small{font-size:14px;color:var(--muted);font-weight:700;margin-left:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.chip{font-size:12px;font-weight:900;padding:4px 10px;border-radius:999px;background:var(--navy);color:var(--gold);display:none}
+.chip.on{display:inline-block;animation:pin .4s}
+@keyframes pin{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.scene{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 6px 20px rgba(27,58,92,.07);min-height:132px}
+.scene .no{font-size:12px;font-weight:900;color:var(--gold);letter-spacing:.08em}
+.scene h2{font-size:20px;font-weight:900;color:var(--navy);line-height:1.4;margin:4px 0 6px}
+.scene h2 b{color:#b8862b}
+.scene p{font-size:14px;color:#374151}
+.scene.flash{animation:pin .45s}
+.say{display:none;margin-top:12px;align-items:flex-end;gap:8px}
+.say.on{display:flex;animation:pin .35s}
+.say .av{font-size:26px;line-height:1}
+.say .tx{background:#f1f4f8;border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:14px}
+.dock{display:flex;justify-content:center;padding:46px 0 8px;min-height:170px}
+.pp{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;font:inherit;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.pp.drag{cursor:grabbing;z-index:50}
+.pp.back{transition:transform .3s}
+.pp .face{font-size:58px;line-height:1;filter:drop-shadow(0 4px 6px rgba(27,58,92,.25));animation:bob 1.6s ease-in-out infinite}
+.pp.drag .face{animation:none}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.pp .bub{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:#fff;border:1.5px solid var(--navy);border-radius:14px;padding:5px 10px;font-size:13px;font-weight:700;color:var(--navy);width:max-content;max-width:220px;text-align:center}
+.pp .bub:after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--navy)}
+.pp .tag{font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;background:var(--navy);color:var(--gold)}
+.pp .tag.c{background:#3f6f9c;color:#fff}
+.pp:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:14px}
+.hint{text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+.done{display:none;text-align:center;padding:10px 0}
+.done.on{display:block}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font:inherit;font-weight:900;font-size:15px;text-decoration:none;border:0;cursor:pointer;width:100%}
+.btn.ghost{background:transparent;color:var(--muted);min-height:44px;font-size:13px}
+.btn.main{background:var(--navy);color:#fff;margin-top:12px}
+details{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:16px;font-weight:900;color:var(--navy);display:flex;justify-content:space-between;min-height:52px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"▾";color:var(--gold)}
+details[open] summary:after{content:"▴"}
+.dt{padding:0 16px 16px;font-size:13px;color:#374151}
+.dt h3{font-size:14px;color:var(--navy);margin:12px 0 4px}
+.dt table{width:100%;border-collapse:collapse;text-align:center;font-size:12px;margin-top:6px}
+.dt th{background:var(--navy);color:#fff;padding:6px 2px}
+.dt td{padding:6px 2px;border-bottom:1px solid var(--line);font-weight:700;color:var(--navy)}
+.dt td:first-child{text-align:left}
+.fine{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
+.back{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:22px;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--navy);font-weight:700;text-decoration:none}
+.fly{position:fixed;z-index:60;font-weight:900;font-size:30px;color:var(--gold);text-shadow:0 2px 8px rgba(27,58,92,.5);pointer-events:none;animation:fly 2.6s ease-out forwards}
+@keyframes fly{0%{opacity:0;transform:translate(-50%,0) scale(.7)}15%{opacity:1;transform:translate(-50%,-12px) scale(1.15)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-70px)}}
+.toast{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.9);z-index:70;background:var(--navy);color:#fff;border:2px solid var(--gold);border-radius:20px;padding:18px 22px;text-align:center;font-weight:900;font-size:16px;line-height:1.5;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 14px 34px rgba(0,0,0,.28);width:max-content;max-width:86vw}
+.toast b{display:block;color:var(--gold);font-size:26px}
+.toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.confetti{position:fixed;left:50%;top:45%;width:10px;height:14px;z-index:80;pointer-events:none;border-radius:2px;animation:conf 2.8s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes conf{0%{opacity:1;transform:translate(-50%,-50%) rotate(0)}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r))}}
+.burst{position:fixed;inset:0;z-index:79;pointer-events:none;background:radial-gradient(circle at 50% 45%,rgba(212,169,74,.38),transparent 60%);animation:bst 1.3s ease-out forwards}
+@keyframes bst{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fly,.confetti,.burst{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="over">PARTNER BONUS GAME</div>
+  <h1>あなたのリンクで登録されると<br>どうなるの？</h1>
+  <p>会社は広告費の代わりに、<em>良いものを伝えたあなたに</em>お礼をします。<br>PayPayの友達招待のように！</p>
+</header>
+
+<div class="sea" id="sea">
+  <svg viewBox="0 0 340 150" role="img" aria-label="クルーズ船">
+    <rect x="120" y="22" width="22" height="22" rx="3" fill="#D4A94A"/><rect x="150" y="14" width="22" height="30" rx="3" fill="#1B3A5C"/>
+    <path d="M60 44h210l14 14H46z" fill="#ffffff" stroke="#1B3A5C" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M30 58h280l-30 48H60z" fill="#1B3A5C"/>
+    <circle class="win" cx="110" cy="80" r="17" fill="#ffffff" stroke="#1B3A5C" stroke-width="3"/>
+    <circle class="win" cx="170" cy="80" r="17" fill="#ffffff" stroke="#1B3A5C" stroke-width="3"/>
+    <circle class="win" cx="230" cy="80" r="17" fill="#ffffff" stroke="#1B3A5C" stroke-width="3"/>
+    <text class="wf" x="110" y="88" text-anchor="middle" font-size="21"></text>
+    <text class="wf" x="170" y="88" text-anchor="middle" font-size="21"></text>
+    <text class="wf" x="230" y="88" text-anchor="middle" font-size="21"></text>
+    <path d="M20 118q20-10 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" fill="none" stroke="#9cc0dc" stroke-width="3"/>
+    <path d="M0 132q20-10 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0" fill="none" stroke="#b9d3e7" stroke-width="3"/>
+  </svg>
+</div>
+
+<div class="score">
+  <div><div class="lbl">あなたのボーナス</div><div class="val" id="val">$0</div></div>
+  <div class="chips"><span class="chip" id="chipFree">✓ 月額 $100 免除</span><span class="chip" id="chipMab">✓ マンスリーボーナス</span></div>
+</div>
+
+<div class="scene" id="scene" aria-live="polite">
+  <div class="no" id="sNo"></div>
+  <h2 id="sH"></h2>
+  <p id="sP"></p>
+  <div class="say" id="say"><span class="av" id="sayAv"></span><span class="tx" id="sayTx"></span></div>
+</div>
+
+<div class="dock" id="dock"></div>
+<p class="hint" id="hint">👆 船までドラッグして乗せましょう（タップでもOK）</p>
+<div class="done" id="done"><a class="btn main" href="../ja/">🔗 紹介リンクを作りに行く</a><button type="button" class="btn ghost" id="reset">↺ 最初からもう一度</button></div>
+
+<details>
+  <summary>📋 くわしく見る</summary>
+  <div class="dt"><h3>💰 デイリーアクティベーションボーナス</h3><p>あなたが直接紹介した方の初月のお支払い金額の10%、24時間以内に支払い<br>クラシック 初月 $200 → $20 · プレミアム 初月 $500 → $50</p>
+<h3>🎁 $100 免除</h3><p>紹介した方々の月額の合計が $500 になると、あなたの請求書から $100 が免除されます。毎月、請求書の発行前にチェックされます。（$500 に届かない月はいつもどおりお支払い）</p>
+<h3>📈 マンスリーアクティベーションボーナス（同じ月の人数別、1人あたり）</h3>
+<table><thead><tr><th>プラン</th><th>3–4人</th><th>5–9人</th><th>10人以上</th></tr></thead><tbody><tr><td>クラシック</td><td>$20</td><td>$30</td><td>$40</td></tr><tr><td>プレミアム</td><td>$50</td><td>$75</td><td>$100</td></tr></tbody></table>
+<p class="fine">※ わかりやすくするための例です。ボーナスは現金で支払われ、実際の報酬と条件は会社のポリシーにより異なる場合があります。結果は人によって異なります。<br>※ 詳しくは公式サイトの<b>パートナーページ</b>をご覧ください。</p></div>
+</details>
+
+<a class="back" href="../ja/">‹ 紹介リンクの作り方に戻る</a>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const D={"aria": "船に乗せる", "dabTxt": "初月のお支払いの10%ボーナス", "freeBig": "🎉 $100 免除！", "freeTxt": "月額の合計 $500 達成 · 今月のあなたの月額 $100 免除", "mabBig": "📈 マンスリーボーナス！", "mabTxt": "同じ月に3人達成 · 1人あたりのボーナスが加わります", "intro": {"no": "SCENE 1", "h": "まずは<b>お父さん</b>を船に乗せてみましょう", "p": "あなたの紹介リンクで家族が登録すると何が起きるのか、ひとつずつお見せします。"}, "people": [{"face": "👨", "who": "父", "bub": "古希祝いのクルーズ！", "plan": "p", "planName": "プレミアム", "dab": 50, "chat": "母さんと古希のお祝い、クルーズにしよう 🎂"}, {"face": "👩", "who": "母", "bub": "地中海にずっと行きたかった", "plan": "p", "planName": "プレミアム", "dab": 50, "chat": "ずっと夢だった地中海、娘のおかげで行けるわ 💕"}, {"face": "🧑‍🤝‍🧑", "who": "兄弟姉妹", "bub": "私たちも一緒に行こう！", "plan": "c", "planName": "クラシック", "dab": 20, "chat": "今回は兄弟みんなで一緒に行こう！🥂"}], "scenes": [{"no": "SCENE 1 · クリア", "h": "ディンドン♪ <b>+$50</b> ボーナス！", "p": "あなたのリンクで登録されると、初月のお支払いの10%がボーナスとして届きます（24時間以内）。次はお母さんを乗せてみましょう！", "total": 50}, {"no": "SCENE 2 · クリア", "h": "🎉 ご両親おふたりで <b>月額 $100 免除</b>", "p": "紹介した方々の月額の合計が $500 になると、その月のあなたの請求書から $100 が引かれます。最後に兄弟姉妹も乗せてみましょう！", "total": 100, "free": true}, {"no": "SCENE 3 · クリア", "h": "📈 3人から <b>マンスリーボーナス</b>が加わります", "p": "同じ月に3人になると、1人あたりのボーナスが追加されます（プレミアム $50 · クラシック $20）。今月のボーナス合計 $240！", "total": 240, "mab": true}]};
+const $=id=>document.getElementById(id);
+const sea=$('sea'),dock=$('dock'),wins=[...document.querySelectorAll('.win')],wf=[...document.querySelectorAll('.wf')];
+let step=0,ac=null,tt=null,total=0;
+const tone=(f,t,d,type)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(0.25,ac.currentTime+t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d+0.05)}catch(e){}};
+const ding=()=>{tone(1318,0,.35);tone(1047,.18,.55)};
+const horn=()=>{tone(110,0,1.2,'sawtooth');tone(165,0,1.2,'triangle')};
+const fanfare=()=>{tone(784,0,.2);tone(988,.15,.2);tone(1175,.3,.5)};
+function fly(x,y,t){const d=document.createElement('div');d.className='fly';d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),2700)}
+function pop(big,txt,ms){clearTimeout(tt);const t=$('toast');t.textContent='';const b=document.createElement('b');b.textContent=big;t.appendChild(b);t.appendChild(document.createTextNode(txt));t.classList.add('on');tt=setTimeout(()=>t.classList.remove('on'),ms||4000)}
+function boom(){const b=document.createElement('div');b.className='burst';document.body.appendChild(b);setTimeout(()=>b.remove(),1400);const C=['#D4A94A','#1B3A5C','#e8c36d','#3f6f9c','#ffffff','#f08a5d'];for(let w=0;w<3;w++)setTimeout(()=>{for(let i=0;i<60;i++){const c=document.createElement('i');c.className='confetti';const a=Math.random()*Math.PI*2,d=120+Math.random()*260;c.style.setProperty('--x',Math.cos(a)*d+'px');c.style.setProperty('--y',Math.sin(a)*d+'px');c.style.setProperty('--r',(Math.random()*720-360)+'deg');c.style.background=C[i%C.length];c.style.left=(30+Math.random()*40)+'%';document.body.appendChild(c);setTimeout(()=>c.remove(),2900)}},w*450)}
+function count(to){const from=total;total=to;const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/700);$('val').textContent='$'+Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function scene(s){$('sNo').textContent=s.no;$('sH').innerHTML=s.h;$('sP').textContent=s.p;const sc=$('scene');sc.classList.remove('flash');void sc.offsetWidth;sc.classList.add('flash')}
+function say(av,tx){$('sayAv').textContent=av;$('sayTx').textContent=tx;const s=$('say');s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}
+function inSea(x,y){const r=sea.getBoundingClientRect();return x>r.left&&x<r.right&&y>r.top&&y<r.bottom}
+function showNext(){dock.innerHTML='';if(step>=D.people.length){$('hint').style.display='none';dock.style.display='none';$('done').classList.add('on');return}
+const p=D.people[step];const b=document.createElement('button');b.type='button';b.className='pp';b.setAttribute('aria-label',p.who+' '+D.aria);
+const bub=document.createElement('span');bub.className='bub';bub.textContent=p.bub;const f=document.createElement('span');f.className='face';f.textContent=p.face;const tg=document.createElement('span');tg.className='tag'+(p.plan==='c'?' c':'');tg.textContent=p.who+' · '+p.planName;
+b.append(bub,f,tg);dock.appendChild(b);drag(b,p)}
+function board(el,p){const r=el.querySelector('.face').getBoundingClientRect();wins[step].setAttribute('fill','#D4A94A');wf[step].textContent=p.face;
+fly(r.left+r.width/2,r.top-10,'+$'+p.dab);ding();say(p.face,p.chat);const s=D.scenes[step];
+step++;count(s.total);scene(s);dock.innerHTML='';
+if(s.free){setTimeout(()=>{boom();horn();$('chipFree').classList.add('on');pop(D.freeBig,D.freeTxt,4200)},700)}
+else if(s.mab){setTimeout(()=>{fanfare();$('chipMab').classList.add('on');pop(D.mabBig,D.mabTxt,4200)},700)}
+else{setTimeout(()=>pop('+$'+p.dab,D.dabTxt,3200),500)}
+setTimeout(showNext,s.free||s.mab?2600:1400)}
+function drag(el,p){let sx=0,sy=0,moved=false,on=false;
+el.addEventListener('pointerdown',e=>{on=true;moved=false;sx=e.clientX;sy=e.clientY;try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.remove('back');el.classList.add('drag')});
+el.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>6)moved=true;el.style.transform='translate('+dx+'px,'+dy+'px)';sea.classList.toggle('hot',inSea(e.clientX,e.clientY))});
+el.addEventListener('pointerup',e=>{if(!on)return;on=false;el.classList.remove('drag');sea.classList.remove('hot');if(!moved||inSea(e.clientX,e.clientY))board(el,p);else{el.classList.add('back');el.style.transform=''}});
+el.addEventListener('pointercancel',()=>{on=false;el.classList.remove('drag');el.classList.add('back');el.style.transform='';sea.classList.remove('hot')});
+el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();board(el,p)}})}
+$('reset').addEventListener('click',()=>{step=0;total=0;$('val').textContent='$0';wins.forEach(w=>w.setAttribute('fill','#ffffff'));wf.forEach(w=>w.textContent='');$('chipFree').classList.remove('on');$('chipMab').classList.remove('on');$('say').classList.remove('on');$('hint').style.display='';dock.style.display='';$('done').classList.remove('on');scene(D.intro);showNext()});
+scene(D.intro);showNext();
+}
+</script>
+</body>
+</html>
