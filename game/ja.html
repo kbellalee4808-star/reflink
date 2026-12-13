@@ -42,7 +42,7 @@ header p em{font-style:normal;color:var(--gold);font-weight:700}
 .say.on{display:flex;animation:pin .35s}
 .say .av{font-size:26px;line-height:1}
 .say .tx{background:#f1f4f8;border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:14px}
-.dock{display:flex;justify-content:center;padding:46px 0 8px;min-height:170px}
+.dock{display:flex;justify-content:center;padding:44px 0 4px;min-height:160px}
 .pp{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;font:inherit;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .pp.drag{cursor:grabbing;z-index:50}
 .pp.back{transition:transform .3s}
@@ -54,7 +54,7 @@ header p em{font-style:normal;color:var(--gold);font-weight:700}
 .pp .tag{font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;background:var(--navy);color:var(--gold)}
 .pp .tag.c{background:#3f6f9c;color:#fff}
 .pp:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:14px}
-.hint{text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+.hint{text-align:center;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
 .done{display:none;text-align:center;padding:10px 0}
 .done.on{display:block}
 .btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font:inherit;font-weight:900;font-size:15px;text-decoration:none;border:0;cursor:pointer;width:100%}
@@ -116,6 +116,9 @@ details[open] summary:after{content:"▴"}
   </svg>
 </div>
 
+<div class="dock" id="dock"></div>
+<p class="hint" id="hint">👆 船までドラッグして乗せましょう（タップでもOK）</p>
+
 <div class="score">
   <div><div class="lbl">あなたのボーナス（例）</div><div class="val" id="val">$0</div></div>
   <div class="chips"><span class="chip" id="chipFree">✓ 月額 $100 免除</span><span class="chip" id="chipMab">✓ マンスリーボーナス</span><span class="chip" id="chipMd">🏅 MD 達成</span></div>
@@ -128,8 +131,6 @@ details[open] summary:after{content:"▴"}
   <div class="say" id="say"><span class="av" id="sayAv"></span><span class="tx" id="sayTx"></span></div>
 </div>
 
-<div class="dock" id="dock"></div>
-<p class="hint" id="hint">👆 船までドラッグして乗せましょう（タップでもOK）</p>
 <div class="done" id="done"><a class="btn main" href="../ja/">🔗 紹介リンクを作りに行く</a><button type="button" class="btn ghost" id="reset">↺ 最初からもう一度</button></div>
 
 <details>
@@ -147,10 +148,10 @@ details[open] summary:after{content:"▴"}
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
-const D={"aria": "船に乗せる", "dabTxt": "初月のお支払いの10%ボーナス", "freeBig": "🎉 $100 免除！", "freeTxt": "月額の合計 $500 達成 · 今月のあなたの月額 $100 免除", "mabBig": "📈 マンスリーボーナス！", "mabTxt": "同じ月に3人達成 · 1人あたりのボーナスが加わります", "intro": {"no": "SCENE 1", "h": "まずは<b>ご両親</b>を船に乗せてみましょう", "p": "全員プレミアム（初月 $500）で登録すると仮定して、ひとつずつお見せします。"}, "people": [{"face": "👴", "bub": "古希は家族旅行にしようか？", "plan": "p", "planName": "プレミアム", "dab": 50, "chat": "今年の古希、家族みんなで船旅はどう？🎂"}, {"face": "👵", "bub": "もっと年をとる前に旅に出たい", "plan": "p", "planName": "プレミアム", "dab": 50, "chat": "もっと年をとる前に、地中海に行ってみたかったの 💕"}, {"face": "👩‍🦱", "bub": "お姉ちゃん、私も行きたい！", "plan": "p", "planName": "プレミアム", "dab": 50, "chat": "お姉ちゃん、私も行きたい！🥂"}, {"face": "👰", "bub": "新婚旅行で行きたい！", "plan": "p", "planName": "プレミアム", "dab": 50, "chat": "新婚旅行はクルーズにしたい！💍"}, {"face": "🤰", "bub": "マタニティ旅行に行きたい！", "plan": "p", "planName": "プレミアム", "dab": 50, "chat": "マタニティ旅行はクルーズでゆったり 👶"}, {"face": "🎒", "bub": "語学留学に行きたい！", "plan": "p", "planName": "プレミアム", "dab": 50, "chat": "船で語学留学！毎日英語が使えるね 🌍"}], "scenes": [{"no": "SCENE 1 · クリア", "h": "ディンドン♪ <b>+$50</b> ボーナス！", "p": "あなたのリンクで登録されると、初月のお支払いの10%がボーナスとして届きます（24時間以内）。", "total": 50}, {"no": "SCENE 2 · クリア", "h": "🎉 ご両親おふたりで <b>月額 $100 免除</b>", "p": "紹介した方々の月額の合計が $500 になると、その月のあなたの請求書から $100 が引かれます。次は妹の番！", "total": 100, "free": true, "pop": {"fx": "boom", "big": "🎉 $100 免除！", "txt": "月額の合計 $500 達成 · 今月のあなたの月額 $100 免除"}}, {"no": "SCENE 3 · クリア", "h": "📈 3人から <b>マンスリーボーナス</b>", "p": "同じ月に3人になると、ひとりにつき $50 のボーナスが加わります。友達も「私も行きたい！」", "total": 300, "mab": true, "pop": {"fx": "fan", "big": "📈 マンスリーボーナス！", "txt": "同じ月に3人達成 · ひとりにつき $50 追加"}}, {"no": "SCENE 4 · クリア", "h": "💍 新婚旅行の友達も乗船 <b>+$50</b>", "p": "仲間が増えるほど、デイリーボーナスとマンスリーボーナスが一緒に積み上がります。", "total": 400}, {"no": "SCENE 5 · クリア", "h": "5人突破！<b>ひとりあたりのボーナスがアップ</b> 🚀", "p": "5人からは、ひとりにつき $50 → $75 に上がります。あとひとりで月の売上 $3,000！", "total": 625, "pop": {"fx": "fan", "big": "🚀 ボーナス レベルアップ！", "txt": "5人突破 · ひとりにつき $75"}}, {"no": "SCENE 6 · クリア", "h": "🏅 月の売上 $3,000 · <b>MD 達成！</b>", "p": "翌月のボーナス例 $1,250\n· デイリー $300 + マンスリー $450\n· MDリーダーシップ $300 + ファストスタート $200（初月達成時に1回）\n\n早い方は初月で達成しますが、かかる時間は人それぞれです。ベラは1年かかりました。", "total": 1250, "md": true, "pop": {"fx": "boom", "big": "🏅 MD 達成！", "txt": "月の売上 $3,000 · 翌月のボーナス例 $1,250"}}]};
+const D={"aria": "船に乗せる", "dabTxt": "初月のお支払いの10%ボーナス", "freeBig": "🎉 $100 免除！", "freeTxt": "月額の合計 $500 達成 · 今月のあなたの月額 $100 免除", "mabBig": "📈 マンスリーボーナス！", "mabTxt": "同じ月に3人達成 · 1人あたりのボーナスが加わります", "intro": {"no": "SCENE 1", "h": "まずは<b>ご両親</b>を船に乗せてみましょう", "p": "全員プレミアム（初月 $500）で登録すると仮定して、ひとつずつお見せします。"}, "people": [{"face": "👨‍🦳", "wins": ["👨‍🦳"], "n": 1, "bub": "還暦は家族旅行にしようか？", "plan": "p", "planName": "プレミアム +$50", "dab": 50, "chat": "今年の還暦、家族みんなで船旅はどう？🎂"}, {"face": "👩‍🦳", "wins": ["👩‍🦳"], "n": 1, "bub": "もっと年をとる前に旅に出たい", "plan": "p", "planName": "プレミアム +$50", "dab": 50, "chat": "もっと年をとる前に、地中海に行ってみたかったの 💕"}, {"face": "👨‍👩‍👧", "wins": ["👨", "👩"], "n": 2, "bub": "ディズニークルーズで家族旅行！", "plan": "p", "planName": "夫婦2人登録 +$100", "dab": 100, "chat": "お姉ちゃん、3人でディズニークルーズ行こう！夫婦ふたりとも登録したよ 🏰"}, {"face": "👰", "wins": ["👰"], "n": 1, "bub": "新婚旅行で行きたい！", "plan": "p", "planName": "友達 · プレミアム +$50", "dab": 50, "chat": "新婚旅行はクルーズにしたい！💍"}, {"face": "🤰", "wins": ["🤰"], "n": 1, "bub": "マタニティ旅行に行きたい！", "plan": "p", "planName": "友達 · プレミアム +$50", "dab": 50, "chat": "マタニティ旅行はクルーズでゆったり 👶"}], "scenes": [{"no": "SCENE 1 · クリア", "h": "ディンドン♪ <b>+$50</b> ボーナス！", "p": "あなたのリンクで登録されると、初月のお支払いの10%がボーナスとして届きます（24時間以内）。", "total": 50}, {"no": "SCENE 2 · クリア", "h": "🎉 ご両親おふたりで <b>月額 $100 免除</b>", "p": "紹介した方々の月額の合計が $500 になると、その月のあなたの請求書から $100 が引かれます。次は妹一家の番！", "total": 100, "free": true, "pop": {"fx": "boom", "big": "🎉 $100 免除！", "txt": "月額の合計 $500 達成 · 今月のあなたの月額 $100 免除"}}, {"no": "SCENE 3 · クリア", "h": "🏰 妹夫婦 2人登録 <b>+$100</b>", "p": "妹一家はディズニークルーズで家族旅行！夫婦ふたりとも登録すると2人です。同じ月に3人を超えたので、マンスリーボーナスもスタート（ひとりにつき $50）。", "total": 400, "mab": true, "pop": {"fx": "fan", "big": "📈 マンスリーボーナス！", "txt": "同じ月に3人を超えました · ひとりにつき $50 追加"}}, {"no": "SCENE 4 · クリア", "h": "5人突破！<b>ひとりあたりのボーナスがアップ</b> 🚀", "p": "新婚旅行の友達で5人！ここからひとりにつき $50 → $75 に上がります。あとひとりで月の売上 $3,000！", "total": 625, "pop": {"fx": "fan", "big": "🚀 ボーナス レベルアップ！", "txt": "5人突破 · ひとりにつき $75"}}, {"no": "SCENE 5 · クリア", "h": "🏅 月の売上 $3,000 · <b>MD 達成！</b>", "p": "翌月のボーナス例 $1,250\n· デイリー $300 + マンスリー $450\n· MDリーダーシップ $300 + ファストスタート $200（初月達成時に1回）\n\n早い方は初月で達成しますが、かかる時間は人それぞれです。ベラは1年かかりました。", "total": 1250, "md": true, "pop": {"fx": "boom", "big": "🏅 MD 達成！", "txt": "月の売上 $3,000 · 翌月のボーナス例 $1,250"}}]};
 const $=id=>document.getElementById(id);
 const sea=$('sea'),dock=$('dock'),wins=[...document.querySelectorAll('.win')],wf=[...document.querySelectorAll('.wf')];
-let step=0,ac=null,tt=null,total=0;
+let step=0,ac=null,tt=null,total=0,filled=0;
 const tone=(f,t,d,type)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(0.25,ac.currentTime+t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d+0.05)}catch(e){}};
 const ding=()=>{tone(1318,0,.35);tone(1047,.18,.55)};
 const horn=()=>{tone(110,0,1.2,'sawtooth');tone(165,0,1.2,'triangle')};
@@ -164,9 +165,9 @@ function say(av,tx){$('sayAv').textContent=av;$('sayTx').textContent=tx;const s=
 function inSea(x,y){const r=sea.getBoundingClientRect();return x>r.left&&x<r.right&&y>r.top&&y<r.bottom}
 function showNext(){dock.innerHTML='';if(step>=D.people.length){$('hint').style.display='none';dock.style.display='none';$('done').classList.add('on');return}
 const p=D.people[step];const b=document.createElement('button');b.type='button';b.className='pp';b.setAttribute('aria-label',p.bub+' '+D.aria);
-const bub=document.createElement('span');bub.className='bub';bub.textContent=p.bub;const f=document.createElement('span');f.className='face';f.textContent=p.face;const tg=document.createElement('span');tg.className='tag'+(p.plan==='c'?' c':'');tg.textContent=p.planName+' +$'+p.dab;
+const bub=document.createElement('span');bub.className='bub';bub.textContent=p.bub;const f=document.createElement('span');f.className='face';f.textContent=p.face;const tg=document.createElement('span');tg.className='tag'+(p.plan==='c'?' c':'');tg.textContent=p.planName;
 b.append(bub,f,tg);dock.appendChild(b);drag(b,p)}
-function board(el,p){const r=el.querySelector('.face').getBoundingClientRect();wins[step].setAttribute('fill','#D4A94A');wf[step].textContent=p.face;
+function board(el,p){const r=el.querySelector('.face').getBoundingClientRect();p.wins.forEach(f=>{if(wins[filled]){wins[filled].setAttribute('fill','#D4A94A');wf[filled].textContent=f}filled++});
 fly(r.left+r.width/2,r.top-10,'+$'+p.dab);ding();say(p.face,p.chat);const s=D.scenes[step];
 step++;count(s.total);scene(s);dock.innerHTML='';
 if(s.pop){setTimeout(()=>{if(s.pop.fx==='boom'){boom();horn()}else if(s.pop.fx==='fan'){fanfare()}if(s.free)$('chipFree').classList.add('on');if(s.mab)$('chipMab').classList.add('on');if(s.md)$('chipMd').classList.add('on');pop(s.pop.big,s.pop.txt,4200)},700)}
@@ -178,7 +179,7 @@ el.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-sx,dy=e.c
 el.addEventListener('pointerup',e=>{if(!on)return;on=false;el.classList.remove('drag');sea.classList.remove('hot');if(!moved||inSea(e.clientX,e.clientY))board(el,p);else{el.classList.add('back');el.style.transform=''}});
 el.addEventListener('pointercancel',()=>{on=false;el.classList.remove('drag');el.classList.add('back');el.style.transform='';sea.classList.remove('hot')});
 el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();board(el,p)}})}
-$('reset').addEventListener('click',()=>{step=0;total=0;$('val').textContent='$0';wins.forEach(w=>w.setAttribute('fill','#ffffff'));wf.forEach(w=>w.textContent='');$('chipFree').classList.remove('on');$('chipMab').classList.remove('on');$('chipMd').classList.remove('on');$('say').classList.remove('on');$('hint').style.display='';dock.style.display='';$('done').classList.remove('on');scene(D.intro);showNext()});
+$('reset').addEventListener('click',()=>{step=0;total=0;filled=0;$('val').textContent='$0';wins.forEach(w=>w.setAttribute('fill','#ffffff'));wf.forEach(w=>w.textContent='');$('chipFree').classList.remove('on');$('chipMab').classList.remove('on');$('chipMd').classList.remove('on');$('say').classList.remove('on');$('hint').style.display='';dock.style.display='';$('done').classList.remove('on');scene(D.intro);showNext()});
 scene(D.intro);showNext();
 }
 </script>

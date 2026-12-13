@@ -42,7 +42,7 @@ header p em{font-style:normal;color:var(--gold);font-weight:700}
 .say.on{display:flex;animation:pin .35s}
 .say .av{font-size:26px;line-height:1}
 .say .tx{background:#f1f4f8;border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:14px}
-.dock{display:flex;justify-content:center;padding:46px 0 8px;min-height:170px}
+.dock{display:flex;justify-content:center;padding:44px 0 4px;min-height:160px}
 .pp{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;font:inherit;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .pp.drag{cursor:grabbing;z-index:50}
 .pp.back{transition:transform .3s}
@@ -54,7 +54,7 @@ header p em{font-style:normal;color:var(--gold);font-weight:700}
 .pp .tag{font-size:12px;font-weight:900;padding:3px 10px;border-radius:999px;background:var(--navy);color:var(--gold)}
 .pp .tag.c{background:#3f6f9c;color:#fff}
 .pp:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:14px}
-.hint{text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+.hint{text-align:center;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
 .done{display:none;text-align:center;padding:10px 0}
 .done.on{display:block}
 .btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font:inherit;font-weight:900;font-size:15px;text-decoration:none;border:0;cursor:pointer;width:100%}
@@ -116,6 +116,9 @@ details[open] summary:after{content:"▴"}
   </svg>
 </div>
 
+<div class="dock" id="dock"></div>
+<p class="hint" id="hint">👆 배로 끌어서 태워 보세요 (톡 눌러도 타요)</p>
+
 <div class="score">
   <div><div class="lbl">내 보너스 (예시)</div><div class="val" id="val">$0</div></div>
   <div class="chips"><span class="chip" id="chipFree">✓ 구독료 $100 면제</span><span class="chip" id="chipMab">✓ 월간 보너스</span><span class="chip" id="chipMd">🏅 MD 달성</span></div>
@@ -128,8 +131,6 @@ details[open] summary:after{content:"▴"}
   <div class="say" id="say"><span class="av" id="sayAv"></span><span class="tx" id="sayTx"></span></div>
 </div>
 
-<div class="dock" id="dock"></div>
-<p class="hint" id="hint">👆 배로 끌어서 태워 보세요 (톡 눌러도 타요)</p>
 <div class="done" id="done"><a class="btn main" href="../">🔗 내 추천링크 만들러 가기</a><button type="button" class="btn ghost" id="reset">↺ 처음부터 다시 해보기</button></div>
 
 <details>
@@ -147,10 +148,10 @@ details[open] summary:after{content:"▴"}
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
-const D={"aria": "배에 태우기", "dabTxt": "첫 달 결제의 10% 보너스", "freeBig": "🎉 $100 면제!", "freeTxt": "월 구독 합계 $500 달성 · 이번 달 내 구독료 $100 면제", "mabBig": "📈 월간 보너스!", "mabTxt": "같은 달 3명 달성 · 1인당 보너스가 더해져요", "intro": {"no": "SCENE 1", "h": "먼저 <b>부모님</b>을 배에 태워 볼까요?", "p": "모두 프리미엄(첫 달 $500)으로 가입한다고 가정하고, 한 장면씩 보여드릴게요."}, "people": [{"face": "👴", "bub": "칠순엔 가족여행 갈까?", "plan": "p", "planName": "프리미엄", "dab": 50, "chat": "이번 칠순엔 가족여행 어때? 다 같이 배 타자 🎂"}, {"face": "👵", "bub": "더 나이 들기 전에 떠나고 싶다", "plan": "p", "planName": "프리미엄", "dab": 50, "chat": "더 나이 들기 전에 지중해 꼭 가보고 싶었어 💕"}, {"face": "👩‍🦱", "bub": "언니, 나도 갈래!", "plan": "p", "planName": "프리미엄", "dab": 50, "chat": "언니, 나도 갈래! 🥂"}, {"face": "👰", "bub": "나 신혼여행 갈래!", "plan": "p", "planName": "프리미엄", "dab": 50, "chat": "나 신혼여행은 크루즈로 갈래! 💍"}, {"face": "🤰", "bub": "나 태교여행 갈래!", "plan": "p", "planName": "프리미엄", "dab": 50, "chat": "태교여행은 편하게 크루즈로 갈래 👶"}, {"face": "🎒", "bub": "나 어학연수 갈래!", "plan": "p", "planName": "프리미엄", "dab": 50, "chat": "배 타고 어학연수 갈래! 매일 영어 쓰게 🌍"}], "scenes": [{"no": "SCENE 1 · 완료", "h": "딩동♪ <b>+$50</b> 보너스!", "p": "내 링크로 가입하면 첫 달 결제의 10%가 보너스로 와요. (24시간 이내)", "total": 50}, {"no": "SCENE 2 · 완료", "h": "🎉 부모님 두 분이면 <b>내 구독료 $100 면제</b>", "p": "소개한 분들의 월 구독 합계가 $500이 되면, 그달 내 청구서에서 $100이 빠져요. 이번엔 동생 차례!", "total": 100, "free": true, "pop": {"fx": "boom", "big": "🎉 $100 면제!", "txt": "월 구독 합계 $500 달성 · 이번 달 내 구독료 $100 면제"}}, {"no": "SCENE 3 · 완료", "h": "📈 3명부터 <b>월간 보너스</b>가 더해져요", "p": "같은 달에 3명이 되면 한 사람마다 $50씩 보너스가 더해져요. 이제 친구들도 \"나도 갈래!\"", "total": 300, "mab": true, "pop": {"fx": "fan", "big": "📈 월간 보너스!", "txt": "같은 달 3명 달성 · 한 사람마다 $50 추가"}}, {"no": "SCENE 4 · 완료", "h": "💍 신혼여행 친구도 탑승 <b>+$50</b>", "p": "친구가 늘수록 일일 보너스와 월간 보너스가 함께 쌓여요.", "total": 400}, {"no": "SCENE 5 · 완료", "h": "5명 돌파! <b>한 사람당 보너스가 올라가요</b> 🚀", "p": "5명부터는 한 사람마다 $50 → $75로 올라가요. 마지막 한 명이면 월 매출 $3,000!", "total": 625, "pop": {"fx": "fan", "big": "🚀 보너스 레벨업!", "txt": "5명 돌파 · 한 사람마다 $75"}}, {"no": "SCENE 6 · 완료", "h": "🏅 월 매출 $3,000 · <b>MD 달성!</b>", "p": "다음 달 보너스 예시 $1,250\n· 일일 $300 + 월간 $450\n· MD 리더십 $300 + 패스트 스타트 $200 (첫 달 달성 시 1회)\n\n빠르면 첫 달에 되는 분도 있지만, 걸리는 시간은 사람마다 달라요. 벨라는 1년이 걸렸어요.", "total": 1250, "md": true, "pop": {"fx": "boom", "big": "🏅 MD 달성!", "txt": "월 매출 $3,000 · 다음 달 보너스 예시 $1,250"}}]};
+const D={"aria": "배에 태우기", "dabTxt": "첫 달 결제의 10% 보너스", "freeBig": "🎉 $100 면제!", "freeTxt": "월 구독 합계 $500 달성 · 이번 달 내 구독료 $100 면제", "mabBig": "📈 월간 보너스!", "mabTxt": "같은 달 3명 달성 · 1인당 보너스가 더해져요", "intro": {"no": "SCENE 1", "h": "먼저 <b>부모님</b>을 배에 태워 볼까요?", "p": "모두 프리미엄(첫 달 $500)으로 가입한다고 가정하고, 한 장면씩 보여드릴게요."}, "people": [{"face": "👨‍🦳", "wins": ["👨‍🦳"], "n": 1, "bub": "환갑엔 가족여행 갈까?", "plan": "p", "planName": "프리미엄 +$50", "dab": 50, "chat": "이번 환갑엔 가족여행 어때? 다 같이 배 타자 🎂"}, {"face": "👩‍🦳", "wins": ["👩‍🦳"], "n": 1, "bub": "더 나이 들기 전에 떠나고 싶다", "plan": "p", "planName": "프리미엄 +$50", "dab": 50, "chat": "더 나이 들기 전에 지중해 꼭 가보고 싶었어 💕"}, {"face": "👨‍👩‍👧", "wins": ["👨", "👩"], "n": 2, "bub": "디즈니 크루즈로 가족여행 가자!", "plan": "p", "planName": "부부 2명 가입 +$100", "dab": 100, "chat": "언니, 우리 셋 디즈니 크루즈 가자! 부부 둘 다 가입했어 🏰"}, {"face": "👰", "wins": ["👰"], "n": 1, "bub": "나 신혼여행 갈래!", "plan": "p", "planName": "친구 · 프리미엄 +$50", "dab": 50, "chat": "나 신혼여행은 크루즈로 갈래! 💍"}, {"face": "🤰", "wins": ["🤰"], "n": 1, "bub": "나 태교여행 갈래!", "plan": "p", "planName": "친구 · 프리미엄 +$50", "dab": 50, "chat": "태교여행은 편하게 크루즈로 갈래 👶"}], "scenes": [{"no": "SCENE 1 · 완료", "h": "딩동♪ <b>+$50</b> 보너스!", "p": "내 링크로 가입하면 첫 달 결제의 10%가 보너스로 와요. (24시간 이내)", "total": 50}, {"no": "SCENE 2 · 완료", "h": "🎉 부모님 두 분이면 <b>내 구독료 $100 면제</b>", "p": "소개한 분들의 월 구독 합계가 $500이 되면, 그달 내 청구서에서 $100이 빠져요. 이번엔 동생네 차례!", "total": 100, "free": true, "pop": {"fx": "boom", "big": "🎉 $100 면제!", "txt": "월 구독 합계 $500 달성 · 이번 달 내 구독료 $100 면제"}}, {"no": "SCENE 3 · 완료", "h": "🏰 동생네 부부 2명 가입 <b>+$100</b>", "p": "동생네는 디즈니 크루즈로 가족여행! 부부 둘 다 가입하면 2명이에요. 같은 달 3명을 넘어서 월간 보너스도 시작돼요. (한 사람마다 $50)", "total": 400, "mab": true, "pop": {"fx": "fan", "big": "📈 월간 보너스!", "txt": "같은 달 3명 넘음 · 한 사람마다 $50 추가"}}, {"no": "SCENE 4 · 완료", "h": "5명 돌파! <b>한 사람당 보너스가 올라가요</b> 🚀", "p": "신혼여행 친구까지 5명! 이제 한 사람마다 $50 → $75로 올라가요. 마지막 한 명이면 월 매출 $3,000!", "total": 625, "pop": {"fx": "fan", "big": "🚀 보너스 레벨업!", "txt": "5명 돌파 · 한 사람마다 $75"}}, {"no": "SCENE 5 · 완료", "h": "🏅 월 매출 $3,000 · <b>MD 달성!</b>", "p": "다음 달 보너스 예시 $1,250\n· 일일 $300 + 월간 $450\n· MD 리더십 $300 + 패스트 스타트 $200 (첫 달 달성 시 1회)\n\n빠르면 첫 달에 되는 분도 있지만, 걸리는 시간은 사람마다 달라요. 벨라는 1년이 걸렸어요.", "total": 1250, "md": true, "pop": {"fx": "boom", "big": "🏅 MD 달성!", "txt": "월 매출 $3,000 · 다음 달 보너스 예시 $1,250"}}]};
 const $=id=>document.getElementById(id);
 const sea=$('sea'),dock=$('dock'),wins=[...document.querySelectorAll('.win')],wf=[...document.querySelectorAll('.wf')];
-let step=0,ac=null,tt=null,total=0;
+let step=0,ac=null,tt=null,total=0,filled=0;
 const tone=(f,t,d,type)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(0.25,ac.currentTime+t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+t+d);o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+d+0.05)}catch(e){}};
 const ding=()=>{tone(1318,0,.35);tone(1047,.18,.55)};
 const horn=()=>{tone(110,0,1.2,'sawtooth');tone(165,0,1.2,'triangle')};
@@ -164,9 +165,9 @@ function say(av,tx){$('sayAv').textContent=av;$('sayTx').textContent=tx;const s=
 function inSea(x,y){const r=sea.getBoundingClientRect();return x>r.left&&x<r.right&&y>r.top&&y<r.bottom}
 function showNext(){dock.innerHTML='';if(step>=D.people.length){$('hint').style.display='none';dock.style.display='none';$('done').classList.add('on');return}
 const p=D.people[step];const b=document.createElement('button');b.type='button';b.className='pp';b.setAttribute('aria-label',p.bub+' '+D.aria);
-const bub=document.createElement('span');bub.className='bub';bub.textContent=p.bub;const f=document.createElement('span');f.className='face';f.textContent=p.face;const tg=document.createElement('span');tg.className='tag'+(p.plan==='c'?' c':'');tg.textContent=p.planName+' +$'+p.dab;
+const bub=document.createElement('span');bub.className='bub';bub.textContent=p.bub;const f=document.createElement('span');f.className='face';f.textContent=p.face;const tg=document.createElement('span');tg.className='tag'+(p.plan==='c'?' c':'');tg.textContent=p.planName;
 b.append(bub,f,tg);dock.appendChild(b);drag(b,p)}
-function board(el,p){const r=el.querySelector('.face').getBoundingClientRect();wins[step].setAttribute('fill','#D4A94A');wf[step].textContent=p.face;
+function board(el,p){const r=el.querySelector('.face').getBoundingClientRect();p.wins.forEach(f=>{if(wins[filled]){wins[filled].setAttribute('fill','#D4A94A');wf[filled].textContent=f}filled++});
 fly(r.left+r.width/2,r.top-10,'+$'+p.dab);ding();say(p.face,p.chat);const s=D.scenes[step];
 step++;count(s.total);scene(s);dock.innerHTML='';
 if(s.pop){setTimeout(()=>{if(s.pop.fx==='boom'){boom();horn()}else if(s.pop.fx==='fan'){fanfare()}if(s.free)$('chipFree').classList.add('on');if(s.mab)$('chipMab').classList.add('on');if(s.md)$('chipMd').classList.add('on');pop(s.pop.big,s.pop.txt,4200)},700)}
@@ -178,7 +179,7 @@ el.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-sx,dy=e.c
 el.addEventListener('pointerup',e=>{if(!on)return;on=false;el.classList.remove('drag');sea.classList.remove('hot');if(!moved||inSea(e.clientX,e.clientY))board(el,p);else{el.classList.add('back');el.style.transform=''}});
 el.addEventListener('pointercancel',()=>{on=false;el.classList.remove('drag');el.classList.add('back');el.style.transform='';sea.classList.remove('hot')});
 el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();board(el,p)}})}
-$('reset').addEventListener('click',()=>{step=0;total=0;$('val').textContent='$0';wins.forEach(w=>w.setAttribute('fill','#ffffff'));wf.forEach(w=>w.textContent='');$('chipFree').classList.remove('on');$('chipMab').classList.remove('on');$('chipMd').classList.remove('on');$('say').classList.remove('on');$('hint').style.display='';dock.style.display='';$('done').classList.remove('on');scene(D.intro);showNext()});
+$('reset').addEventListener('click',()=>{step=0;total=0;filled=0;$('val').textContent='$0';wins.forEach(w=>w.setAttribute('fill','#ffffff'));wf.forEach(w=>w.textContent='');$('chipFree').classList.remove('on');$('chipMab').classList.remove('on');$('chipMd').classList.remove('on');$('say').classList.remove('on');$('hint').style.display='';dock.style.display='';$('done').classList.remove('on');scene(D.intro);showNext()});
 scene(D.intro);showNext();
 }
 </script>
